@@ -9,11 +9,9 @@ repos:
       meta:
       meta-isar:
   meta-isar-phytec:
-    url: "https://github.com/phytec/meta-isar-phytec"
-    refspec:  main
+    path: "./meta-isar-phytec"
   meta-isar-qtdemo:
-    url: "https://github.com/phytec/meta-isar-qtdemo"
-    refspec: main
+    path: "./meta-isar-qtdemo"
 
 local_conf_header:
   standard: |
