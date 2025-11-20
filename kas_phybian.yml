@@ -9,11 +9,11 @@ repos:
       meta:
       meta-isar:
   meta-isar-phytec:
-    url: "https://github.com/phytec/meta-isar-phytec"
-    refspec:  main
+    url: https://github.com/ilbers/meta-isar-phytec.git
+    branch: wzh/20251120-0101-ubuntu-focal
   meta-isar-qtdemo:
-    url: "https://github.com/phytec/meta-isar-qtdemo"
-    refspec: main
+    url: https://github.com/ilbers/meta-isar-qtdemo.git
+    branch: wzh/20251120-0101-ubuntu-focal
 
 local_conf_header:
   standard: |
