@@ -4,7 +4,7 @@ header:
 repos:
   isar:
     url: "https://github.com/ilbers/isar"
-    refspec: "d07f8f354f0b4698d6d3c764b7b8b11dba3175df"
+    commit: "d07f8f354f0b4698d6d3c764b7b8b11dba3175df"
     layers:
       meta:
       meta-isar:
