@@ -1,0 +1,79 @@
+From 85cc470a45e9de483fbe57aba1cba246b8616da5 Mon Sep 17 00:00:00 2001
+From: Cedric Hombourger <cedric.hombourger@siemens.com>
+Date: Mon, 23 Sep 2024 14:51:27 +0200
+Subject: [PATCH] meta-isar: add support for Ubuntu 24.04 (noble)
+
+Signed-off-by: Cedric Hombourger <cedric.hombourger@siemens.com>
+Signed-off-by: Zhihang Wei <wzh@ilbers.de>
+---
+ meta-isar/conf/distro/ubuntu-noble-ports.list        |  6 ++++++
+ meta-isar/conf/distro/ubuntu-noble.conf              | 12 ++++++++++++
+ meta-isar/conf/distro/ubuntu-noble.list              |  6 ++++++
+ 3 files changed, 48 insertions(+), 0 deletions(-)
+ create mode 100644 meta-isar/conf/distro/ubuntu-noble-ports.list
+ create mode 100644 meta-isar/conf/distro/ubuntu-noble.conf
+ create mode 100644 meta-isar/conf/distro/ubuntu-noble.list
+
+diff --git a/meta-isar/conf/distro/ubuntu-noble-ports.list b/meta-isar/conf/distro/ubuntu-noble-ports.list
+new file mode 100644
+index 00000000..adeb2639
+--- /dev/null
++++ b/meta-isar/conf/distro/ubuntu-noble-ports.list
+@@ -0,0 +1,6 @@
++deb	[arch=armhf,arm64] http://ports.ubuntu.com/ubuntu-ports noble main restricted universe multiverse
++deb-src	[arch=armhf,arm64] http://ports.ubuntu.com/ubuntu-ports noble main restricted universe multiverse
++deb	[arch=armhf,arm64] http://ports.ubuntu.com/ubuntu-ports noble-updates main restricted universe multiverse
++deb-src	[arch=armhf,arm64] http://ports.ubuntu.com/ubuntu-ports noble-updates main restricted universe multiverse
++deb	[arch=armhf,arm64] http://ports.ubuntu.com/ubuntu-ports noble-security main restricted universe multiverse
++deb-src	[arch=armhf,arm64] http://ports.ubuntu.com/ubuntu-ports noble-security main restricted universe multiverse
+diff --git a/meta-isar/conf/distro/ubuntu-noble.conf b/meta-isar/conf/distro/ubuntu-noble.conf
+new file mode 100644
+index 00000000..531f085f
+--- /dev/null
++++ b/meta-isar/conf/distro/ubuntu-noble.conf
+@@ -0,0 +1,30 @@
++#
++# Copyright (c) Siemens AG, 2024
++#
++# SPDX-License-Identifier: MIT
++
++require conf/distro/debian-common.conf
++
++BASE_DISTRO = "ubuntu"
++BASE_DISTRO_CODENAME = "noble"
++
++DISTRO_GCC = "13"
++
++DEBIAN_COMPAT = "13"
++
++HOST_DISTRO = "ubuntu-noble"
++
++DISTRO_APT_SOURCES_arm64 ?= "conf/distro/${BASE_DISTRO}-${BASE_DISTRO_CODENAME}-ports.list"
++HOST_DISTRO_APT_SOURCES_arm64 ?= "conf/distro/${HOST_DISTRO}.list conf/distro/${HOST_DISTRO}-ports.list" 
++
++# that is what debootstrap_1.0.118ubuntu1 does anyways
++DISTRO_DEBOOTSTRAP_SCRIPT = "/usr/share/debootstrap/scripts/gutsy"
++
++DISTRO_CONFIG_SCRIPT ?= "debian-configscript.sh"
++
++DISTRO_KERNELS ?= " \
++    aws azure azure-edge gcp generic gke kvm lowlatency oem virtual \
++    snapdragon generic-lpae"
++
++IMAGE_PREINSTALL += "init"
++IMAGE_PREINSTALL += "initramfs-tools"
+diff --git a/meta-isar/conf/distro/ubuntu-noble.list b/meta-isar/conf/distro/ubuntu-noble.list
+new file mode 100644
+index 00000000..91393a21
+--- /dev/null
++++ b/meta-isar/conf/distro/ubuntu-noble.list
+@@ -0,0 +1,6 @@
++deb	[arch=amd64,i386] http://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
++deb-src	[arch=amd64,i386] http://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
++deb	[arch=amd64,i386] http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
++deb-src	[arch=amd64,i386] http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
++deb	[arch=amd64,i386] http://archive.ubuntu.com/ubuntu noble-security main restricted universe multiverse
++deb-src	[arch=amd64,i386] http://archive.ubuntu.com/ubuntu noble-security main restricted universe multiverse
+-- 
+2.39.5
+
