@@ -18,7 +18,7 @@ git clone git@github.com:phytec/phybian.git
 
 The command will start the kas shell:
 ```
-./kas/kas-container shell ./phybian/phytec_pollux_focal.yml
+./kas/kas-container shell ./phybian/phytec_pollux_noble.yml
 ```
 
 ### Build the image
@@ -28,12 +28,23 @@ In kas shell, enter the following command to build image:
 bitbake -c build phytec-qt5demo-image
 ```
 The built image is:
-"./build/tmp/deploy/images/phyboard-pollux-imx8mp-3/phytec-qt5demo-image-phybian-vendor-xwayland-focal-phyboard-pollux-imx8mp-3.wic"
+"./build/tmp/deploy/images/phyboard-pollux-imx8mp-3/phytec-qt5demo-image-phybian-vendor-xwayland-noble-phyboard-pollux-imx8mp-3.wic"
 
 Then exit from kas shell:
 ```
 exit
 ```
+
+It could happen that the last task "do_image_tar" takes too long to finish:
+```
+Currently  1 running tasks (252 of 255)  98% |#########################################################################################################  |
+0: mc:phyboard-pollux-imx8mp-3:phytec-qt5demo-image-1.0-r0 do_image_tar - 21m6s (pid 253066)
+```
+The task to build wic image (do_image_wic) could be completed already, and we don't need to wait for this "do_image_tar" task to finished. In this case, we can first verify that the wic image has been fully built. Start another terminal from the same directory where the pervious terminal was started, and do the following:
+```
+ls -lha ./build/tmp/deploy/images/phyboard-pollux-imx8mp-3/phytec-qt5demo-image-phybian-vendor-xwayland-noble-phyboard-pollux-imx8mp-3.wic
+```
+When the timestamp there shows the wic file has not been modified at least for a couple of minutes, we can safely continue to burn the image to TF card, regardless of whether "do_image_tar" is finished.
 
 ## Burn the image to TF card:
 
@@ -65,7 +76,7 @@ this case is "sdd".
 
 Replace "sdx" in "of=/dev/sdx" to your TF card. In this case, it should be "of=/dev/sdd"
 ```
-sudo dd if=./build/tmp/deploy/images/phyboard-pollux-imx8mp-3/phytec-qt5demo-image-phybian-vendor-xwayland-focal-phyboard-pollux-imx8mp-3.wic of=/dev/sdx bs=4M status=progress conv=fsync
+sudo dd if=./build/tmp/deploy/images/phyboard-pollux-imx8mp-3/phytec-qt5demo-image-phybian-vendor-xwayland-noble-phyboard-pollux-imx8mp-3.wic of=/dev/sdx bs=4M status=progress conv=fsync
 
 sync
 ```
@@ -107,7 +118,7 @@ Press the "ON/OFF" button (S2) or the "Reset" button (S1) on the board.
 The board should start to boot and show up some logs via serial. At the end,
 it would prompt to login:
 ```
-Ubuntu 20.04.6 LTS phyboard-pollux-imx8mp-3 ttymxc0
+Ubuntu 24.04.3 LTS phyboard-pollux-imx8mp-3 ttymxc0
 
 phyboard-pollux-imx8mp-3 login:
 ```
