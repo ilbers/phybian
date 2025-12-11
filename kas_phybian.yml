@@ -32,10 +32,10 @@ repos:
         path: "./patches/isar/0007-linux-Skip-deprecated-headers_check-target.patch"
   meta-isar-phytec:
     url: https://github.com/ilbers/meta-isar-phytec.git
-    branch: wzh/20251211-0101-ubuntu-noble
+    branch: wzh/20251211-0201-ubuntu-noble
   meta-isar-qtdemo:
     url: https://github.com/ilbers/meta-isar-qtdemo.git
-    branch: wzh/20251211-0101-ubuntu-noble
+    branch: wzh/20251211-0201-ubuntu-noble
 
 local_conf_header:
   standard: |
