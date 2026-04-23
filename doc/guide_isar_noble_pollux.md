@@ -8,10 +8,13 @@
 git clone --branch 4.8.1 https://github.com/siemens/kas.git
 ```
 
-### Clone repo
+### Clone repos checkout to the current development branch, adjust git repo url
+
+Clone repos `phybian` and checkout to the current development branch.
+The current development branch is "amikan/20260423-0101-ubuntu-noble".
 
 ```
-git clone git@github.com:phytec/phybian.git
+git clone --branch amikan/20260423-0101-ubuntu-noble git@github.com:ilbers/phybian.git
 ```
 
 ### Start the kas shell
