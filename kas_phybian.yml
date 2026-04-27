@@ -33,8 +33,7 @@ repos:
   meta-isar-phytec:
     path: "meta-isar-phytec"
   meta-isar-qtdemo:
-    url: "https://github.com/phytec/meta-isar-qtdemo"
-    refspec: main
+    path: "meta-isar-qtdemo"
   phybian:
 
 local_conf_header:

@@ -1,0 +1,17 @@
+[Unit]
+Description=Autostart Qt 5 Demo
+Wants=systemd-udev-settle.service weston.service
+After=systemd-udev-settle.service weston.service
+
+[Service]
+# Log us in via PAM so we get our XDG & co. environment and
+# are treated as logged in so we can use the tty:
+PAMName=login
+Type=simple
+User=root
+Restart=on-failure
+RestartSec=1
+ExecStart=/usr/bin/qtLauncher /usr/bin/QtDemo
+
+[Install]
+WantedBy=multi-user.target
