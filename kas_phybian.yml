@@ -31,8 +31,7 @@ repos:
         repo: phybian
         path: "isar-patches/0007-linux-Skip-deprecated-headers_check-target.patch"
   meta-isar-phytec:
-    url: "https://github.com/phytec/meta-isar-phytec"
-    refspec:  main
+    path: "meta-isar-phytec"
   meta-isar-qtdemo:
     url: "https://github.com/phytec/meta-isar-qtdemo"
     refspec: main
