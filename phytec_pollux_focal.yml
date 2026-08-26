@@ -6,4 +6,4 @@ header:
 build_system: isar
 distro: phybian-vendor-xwayland-focal
 machine: phyboard-pollux-imx8mp-3
-target: mc:phyboard-pollux-imx8mp-3:phytec-qt5demo-image
+target: mc:phyboard-pollux-imx8mp-3-focal:phytec-qt5demo-image
