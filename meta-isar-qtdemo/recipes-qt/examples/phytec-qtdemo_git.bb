@@ -5,7 +5,7 @@ DESCRIPTION = "This is a demo software showing some Qt Features"
 HOMEPAGE = "http://www.phytec.de"
 
 SRC_URI = " \
-    git://git.phytec.de/phyRDKDemo;protocol=https \
+    git://git.phytec.de/phyRDKDemo;protocol=git \
     file://phytec-qtdemo.service;subdir=git \
     file://PhyKitDemo.conf;subdir=git \
     file://postinst \
