@@ -17,19 +17,13 @@ The current development branch is "amikan/20260423-0101-ubuntu-noble".
 git clone --branch amikan/20260423-0101-ubuntu-noble git@github.com:ilbers/phybian.git
 ```
 
-### Start the kas shell
+### Start the kas shell to build Noble image
 
-The command will start the kas shell:
+The command will start the kas shell and build the image
 ```
-./kas/kas-container shell ./phybian/phytec_pollux_noble.yml
+./kas/kas-container build ./phybian/phytec_pollux_noble.yml
 ```
 
-### Build the image
-
-In kas shell, enter the following command to build image:
-```
-bitbake -c build phytec-qt5demo-image
-```
 The built image is:
 "./build/tmp/deploy/images/phyboard-pollux-imx8mp-3/phytec-qt5demo-image-phybian-vendor-xwayland-noble-phyboard-pollux-imx8mp-3.wic"
 
@@ -48,6 +42,26 @@ The task to build wic image (do_image_wic) could be completed already, and we do
 ls -lha ./build/tmp/deploy/images/phyboard-pollux-imx8mp-3/phytec-qt5demo-image-phybian-vendor-xwayland-noble-phyboard-pollux-imx8mp-3.wic
 ```
 When the timestamp there shows the wic file has not been modified at least for a couple of minutes, we can safely continue to burn the image to TF card, regardless of whether "do_image_tar" is finished.
+
+### Build Focal image
+
+Before building another image, make sure to clean the build directory:
+```
+sudo rm -rf build
+```
+
+The following command will start the kas shell and build Focal image
+```
+./kas/kas-container build ./phybian/phytec_pollux_focal.yml
+```
+
+The built image is:
+"./build/tmp/deploy/images/phyboard-pollux-imx8mp-3/phytec-qt5demo-image-phybian-vendor-xwayland-focal-phyboard-pollux-imx8mp-3.wic"
+
+Then exit from kas shell:
+```
+exit
+```
 
 ## Burn the image to TF card:
 
